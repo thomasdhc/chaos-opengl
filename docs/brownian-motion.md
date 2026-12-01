@@ -21,7 +21,7 @@ yₖ = yₖ₋₁ + √(2D Δt) Zᵧ,ₖ,     k = 1, …, 10
 
 - `k`: time-step index.
 - `Δt`: time between samples; here, `Δt = 1` in model time units.
-- `D`: diffusion coefficient; here, `D = 0.5` in model position units²/time unit.
+- `D`: diffusion coefficient; default `D = 0.5` in model position units²/time unit.
 - `(xₖ, yₖ)`: particle position at step k, sampled at time `k Δt`.
 - `Zₓ,ₖ`, `Zᵧ,ₖ`: independent draws from the standard normal distribution
   `N(0, 1)`, independent across both coordinates and time steps.
@@ -63,6 +63,12 @@ coordinate, and time step uses a fresh independent normal draw. Sharing a
 starting position does not make the subsequent paths identical. Seed 42 makes
 the entire five-particle example reproducible.
 
+### D = 8/3
+
+![Five Brownian particles with D = 8/3](graphs/brownian_particles_d8_3.png)
+
+Same seed, starting position, 20 steps, and axis limits; `D = 8/3` instead of `0.5`.
+
 ## Reproduce
 
 From the repository root, using Python 3 with NumPy and Matplotlib:
@@ -72,6 +78,7 @@ python scripts/brownian_motion.py
 python scripts/brownian_particles.py
 ```
 
-The figures are saved to `docs/graphs/brownian_motion.png` and
-`docs/graphs/brownian_particles.png`, respectively. Each script accepts
-`--output PATH` to save its figure elsewhere.
+The first script saves `docs/graphs/brownian_motion.png`. The second saves
+`docs/graphs/brownian_particles.png` and `docs/graphs/brownian_particles_d8_3.png`.
+Each script accepts `--output PATH`; the second also accepts
+`--comparison-output PATH`.

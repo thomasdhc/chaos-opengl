@@ -5,7 +5,7 @@ import unittest
 import numpy as np
 
 from brownian_motion import D, DEFAULT_SEED, STEPS, TIME_STEP, sample_path
-from brownian_particles import sample_particles
+from brownian_particles import AXIS_LIMIT, COMPARISON_D, sample_particles
 
 
 class BrownianMotionTests(unittest.TestCase):
@@ -44,6 +44,13 @@ class BrownianParticlesTests(unittest.TestCase):
         )
         np.testing.assert_allclose(np.diff(paths, axis=1), expected)
         self.assertEqual(np.unique(paths.reshape(5, -1), axis=0).shape[0], 5)
+
+    def test_comparison_diffusion_scales_same_paths(self):
+        baseline = sample_particles()
+        comparison = sample_particles(diffusion_coefficient=COMPARISON_D)
+        np.testing.assert_allclose(comparison, baseline * np.sqrt(COMPARISON_D / D))
+        np.testing.assert_array_equal(comparison[:, 0], np.zeros((5, 2)))
+        self.assertTrue((np.abs(comparison) < AXIS_LIMIT).all())
 
     def test_seed_reproduces_all_paths(self):
         np.testing.assert_array_equal(sample_particles(), sample_particles())
