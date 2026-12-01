@@ -67,7 +67,8 @@ the entire five-particle example reproducible.
 
 ![Five Brownian particles with D = 8/3](graphs/brownian_particles_d8_3.png)
 
-Same seed, starting position, 20 steps, and axis limits; `D = 8/3` instead of `0.5`.
+Same seed, starting position, and 20 steps; `D = 8/3` instead of `0.5`.
+Each graph's axis ranges fit its own paths, with equal x/y scales.
 
 ## Reproduce
 

@@ -12,7 +12,6 @@ import numpy as np
 PARTICLES = 5
 STEPS = 20
 COMPARISON_D = 8 / 3
-AXIS_LIMIT = 16
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs/graphs/brownian_particles.png"
 COMPARISON_OUTPUT = DEFAULT_OUTPUT.with_name("brownian_particles_d8_3.png")
 
@@ -42,10 +41,9 @@ def plot_particles(output=DEFAULT_OUTPUT, diffusion_coefficient=D):
                f"D = {Fraction(diffusion_coefficient).limit_denominator()} · seed {DEFAULT_SEED}"),
         xlabel="Position x (model units)",
         ylabel="Position y (model units)",
-        xlim=(-AXIS_LIMIT, AXIS_LIMIT),
-        ylim=(-AXIS_LIMIT, AXIS_LIMIT),
     )
-    ax.set_aspect("equal", adjustable="box")
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.margins(0.15)
     ax.grid(alpha=0.2)
     ax.legend()
     output = Path(output)
