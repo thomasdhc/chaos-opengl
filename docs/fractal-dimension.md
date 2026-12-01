@@ -83,7 +83,3 @@ but its fractal dimension is `D ≈ 1.262`.
 Here, `D > D_T` expresses geometric complexity beyond the object's topological
 dimension. This is a classic criterion for a fractal, though modern usage
 is broader.
-
-This dimension `D` is dimensionless. It is separate from the **diffusion
-coefficient D** in [our Brownian-motion model](brownian-motion.md), which has
-units of position²/time and controls how quickly particles spread.
