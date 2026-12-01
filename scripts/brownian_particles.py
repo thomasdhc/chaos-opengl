@@ -12,6 +12,7 @@ import numpy as np
 PARTICLES = 5
 STEPS = 20
 COMPARISON_D = 8 / 3
+COMPARISON_SEED = 43
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs/graphs/brownian_particles.png"
 COMPARISON_OUTPUT = DEFAULT_OUTPUT.with_name("brownian_particles_d8_3.png")
 
@@ -25,8 +26,8 @@ def sample_particles(seed=DEFAULT_SEED, diffusion_coefficient=D):
     ])
 
 
-def plot_particles(output=DEFAULT_OUTPUT, diffusion_coefficient=D):
-    paths = sample_particles(diffusion_coefficient=diffusion_coefficient)
+def plot_particles(output=DEFAULT_OUTPUT, diffusion_coefficient=D, seed=DEFAULT_SEED):
+    paths = sample_particles(seed=seed, diffusion_coefficient=diffusion_coefficient)
     fig, ax = plt.subplots(figsize=(8, 6), layout="constrained")
     for particle, positions in enumerate(paths, start=1):
         line, = ax.plot(
@@ -38,7 +39,7 @@ def plot_particles(output=DEFAULT_OUTPUT, diffusion_coefficient=D):
     ax.annotate("Shared start", (0, 0), xytext=(7, 7), textcoords="offset points")
     ax.set(
         title=(f"{PARTICLES} Brownian particles in 2D · {STEPS} steps\n"
-               f"D = {Fraction(diffusion_coefficient).limit_denominator()} · seed {DEFAULT_SEED}"),
+               f"D = {Fraction(diffusion_coefficient).limit_denominator()} · seed {seed}"),
         xlabel="Position x (model units)",
         ylabel="Position y (model units)",
     )
@@ -59,7 +60,9 @@ def main():
     parser.add_argument("--comparison-output", type=Path, default=COMPARISON_OUTPUT)
     args = parser.parse_args()
     print(plot_particles(args.output))
-    print(plot_particles(args.comparison_output, diffusion_coefficient=COMPARISON_D))
+    print(plot_particles(
+        args.comparison_output, diffusion_coefficient=COMPARISON_D, seed=COMPARISON_SEED
+    ))
 
 
 if __name__ == "__main__":
