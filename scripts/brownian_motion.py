@@ -1,4 +1,4 @@
-"""Plot one standard Brownian particle over 10 time steps."""
+"""Plot one Brownian particle in two spatial dimensions over 10 time steps."""
 
 import argparse
 from pathlib import Path
@@ -17,25 +17,25 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs/graphs/brownian_mot
 
 
 def sample_path(seed=DEFAULT_SEED):
-    """Return sample times and positions, including the initial position zero."""
+    """Return 11 (x, y) positions, starting at the origin."""
     rng = np.random.default_rng(seed)
-    increments = rng.normal(0.0, np.sqrt(TIME_STEP), size=STEPS)
-    times = np.arange(STEPS + 1) * TIME_STEP
-    positions = np.concatenate(([0.0], np.cumsum(increments)))
-    return times, positions
+    increments = rng.normal(0.0, np.sqrt(TIME_STEP), size=(STEPS, 2))
+    return np.vstack((np.zeros((1, 2)), np.cumsum(increments, axis=0)))
 
 
 def plot_path(output=DEFAULT_OUTPUT):
-    times, positions = sample_path()
-    fig, ax = plt.subplots(figsize=(8, 5), layout="constrained")
-    ax.axhline(0, color="gray", linewidth=0.8, alpha=0.5)
-    ax.plot(times, positions, marker="o", color="#286a9b")
+    positions = sample_path()
+    fig, ax = plt.subplots(figsize=(8, 6), layout="constrained")
+    ax.plot(positions[:, 0], positions[:, 1], marker="o", color="#286a9b")
+    ax.annotate("Start", positions[0], xytext=(7, 7), textcoords="offset points")
+    ax.annotate("End", positions[-1], xytext=(7, 7), textcoords="offset points")
     ax.set(
-        title=f"One Brownian particle · {STEPS} time steps · seed {DEFAULT_SEED}",
-        xlabel="Time t (model units)",
-        ylabel="Position B(t) (model units)",
-        xticks=times,
+        title=f"One Brownian particle in 2D · {STEPS} steps · seed {DEFAULT_SEED}",
+        xlabel="Position x (model units)",
+        ylabel="Position y (model units)",
     )
+    ax.set_aspect("equal", adjustable="datalim")
+    ax.margins(0.15)
     ax.grid(alpha=0.2)
     output = Path(output)
     output.parent.mkdir(parents=True, exist_ok=True)

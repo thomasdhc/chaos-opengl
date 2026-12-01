@@ -35,7 +35,7 @@ The beginning of the model shows nice waves, representing the system settling to
 ## Brownian Motion
 
 [One particle over 10 time steps](docs/brownian-motion.md): a simple model and
-reproducible plot of Brownian motion.
+reproducible plot of Brownian motion in two spatial dimensions.
 
 ## Thank You and Further Reading
 
