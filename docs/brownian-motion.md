@@ -45,13 +45,32 @@ standard model at these times, not its complete continuous path.
 The simulation uses NumPy's `default_rng` with **seed 42**, making this example
 reproducible. A different seed would produce a different path.
 
+## Five particles from the same position
+
+![Five Brownian particles in two spatial dimensions over 20 steps](graphs/brownian_particles.png)
+
+Here, **5 independent particles each take 20 steps**, all starting at `(0, 0)`.
+Each path has **21 sampled positions**, including its start: 105 samples in
+all, with the five starting samples overlapping at the origin.
+
+Each color identifies one particle. Small dots mark sampled positions, colored
+X markers mark endpoints, and the black dot marks the shared start. Both axes
+remain spatial coordinates with equal scales; there is no time axis.
+
+The same update rule applies for `k = 1, …, 20`, with `Δt = 1`. Every particle,
+coordinate, and time step uses a fresh independent normal draw. Sharing a
+starting position does not make the subsequent paths identical. Seed 42 makes
+the entire five-particle example reproducible.
+
 ## Reproduce
 
 From the repository root, using Python 3 with NumPy and Matplotlib:
 
 ```bash
 python scripts/brownian_motion.py
+python scripts/brownian_particles.py
 ```
 
-The figure is saved to `docs/graphs/brownian_motion.png`. Use `--output PATH`
-to save it elsewhere.
+The figures are saved to `docs/graphs/brownian_motion.png` and
+`docs/graphs/brownian_particles.png`, respectively. Each script accepts
+`--output PATH` to save its figure elsewhere.

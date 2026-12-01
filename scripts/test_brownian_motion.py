@@ -1,10 +1,11 @@
-"""Checks for the one-particle, 10-step Brownian example."""
+"""Checks for the single- and five-particle Brownian examples."""
 
 import unittest
 
 import numpy as np
 
 from brownian_motion import DEFAULT_SEED, STEPS, TIME_STEP, sample_path
+from brownian_particles import sample_particles
 
 
 class BrownianMotionTests(unittest.TestCase):
@@ -27,6 +28,28 @@ class BrownianMotionTests(unittest.TestCase):
         different = sample_path(seed=DEFAULT_SEED + 1)
         np.testing.assert_array_equal(first, repeated)
         self.assertFalse(np.array_equal(first, different))
+
+
+class BrownianParticlesTests(unittest.TestCase):
+    def test_five_particles_share_initial_position(self):
+        paths = sample_particles()
+        self.assertEqual(paths.shape, (5, 21, 2))
+        np.testing.assert_array_equal(paths[:, 0], np.zeros((5, 2)))
+        self.assertTrue(np.isfinite(paths).all())
+
+    def test_particles_use_fresh_normal_draws(self):
+        paths = sample_particles()
+        expected = np.random.default_rng(DEFAULT_SEED).normal(
+            0.0, np.sqrt(TIME_STEP), size=(5, 20, 2)
+        )
+        np.testing.assert_allclose(np.diff(paths, axis=1), expected)
+        self.assertEqual(np.unique(paths.reshape(5, -1), axis=0).shape[0], 5)
+
+    def test_seed_reproduces_all_paths(self):
+        np.testing.assert_array_equal(sample_particles(), sample_particles())
+        self.assertFalse(np.array_equal(
+            sample_particles(), sample_particles(seed=DEFAULT_SEED + 1)
+        ))
 
 
 if __name__ == "__main__":
