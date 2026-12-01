@@ -32,6 +32,11 @@ The beginning of the model shows nice waves, representing the system settling to
 >> ./a.out
 ```
 
+## Brownian Motion
+
+[One particle over 10 time steps](docs/brownian-motion.md): a simple model and
+reproducible plot of Brownian motion.
+
 ## Thank You and Further Reading
 
 The majority of the code found in the common folder was learned from a great OpenGL tutorial. To learn more about OpenGL follow the link to this tutorial.
