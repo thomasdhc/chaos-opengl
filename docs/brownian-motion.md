@@ -77,10 +77,8 @@ From the repository root, using Python 3 with NumPy and Matplotlib:
 
 ```bash
 python scripts/brownian_motion.py
-python scripts/brownian_particles.py
 ```
 
-The first script saves `docs/graphs/brownian_motion.png`. The second saves
-`docs/graphs/brownian_particles.png` and `docs/graphs/brownian_particles_d8_3.png`.
-Each script accepts `--output PATH`; the second also accepts
-`--comparison-output PATH`.
+The script generates all three figures in `docs/graphs/` from the `EXPERIMENTS`
+configurations in `scripts/brownian_motion.py`. Use `--output-directory PATH`
+to save them elsewhere.
