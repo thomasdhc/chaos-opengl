@@ -4,7 +4,7 @@ import unittest
 
 import numpy as np
 
-from brownian_motion import DEFAULT_SEED, STEPS, TIME_STEP, sample_path
+from brownian_motion import D, DEFAULT_SEED, STEPS, TIME_STEP, sample_path
 from brownian_particles import sample_particles
 
 
@@ -18,7 +18,7 @@ class BrownianMotionTests(unittest.TestCase):
     def test_positions_accumulate_normal_increments(self):
         positions = sample_path()
         expected = np.random.default_rng(DEFAULT_SEED).normal(
-            0.0, np.sqrt(TIME_STEP), size=(STEPS, 2)
+            0.0, np.sqrt(2 * D * TIME_STEP), size=(STEPS, 2)
         )
         np.testing.assert_allclose(np.diff(positions, axis=0), expected)
 
@@ -40,7 +40,7 @@ class BrownianParticlesTests(unittest.TestCase):
     def test_particles_use_fresh_normal_draws(self):
         paths = sample_particles()
         expected = np.random.default_rng(DEFAULT_SEED).normal(
-            0.0, np.sqrt(TIME_STEP), size=(5, 20, 2)
+            0.0, np.sqrt(2 * D * TIME_STEP), size=(5, 20, 2)
         )
         np.testing.assert_allclose(np.diff(paths, axis=1), expected)
         self.assertEqual(np.unique(paths.reshape(5, -1), axis=0).shape[0], 5)

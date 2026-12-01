@@ -12,6 +12,7 @@ import numpy as np
 
 STEPS = 10
 TIME_STEP = 1.0
+D = 0.5
 DEFAULT_SEED = 42
 DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs/graphs/brownian_motion.png"
 
@@ -19,7 +20,7 @@ DEFAULT_OUTPUT = Path(__file__).resolve().parents[1] / "docs/graphs/brownian_mot
 def sample_path(seed=DEFAULT_SEED, steps=STEPS):
     """Return steps + 1 (x, y) positions, starting at the origin."""
     rng = np.random.default_rng(seed)
-    increments = rng.normal(0.0, np.sqrt(TIME_STEP), size=(steps, 2))
+    increments = rng.normal(0.0, np.sqrt(2 * D * TIME_STEP), size=(steps, 2))
     return np.vstack((np.zeros((1, 2)), np.cumsum(increments, axis=0)))
 
 
