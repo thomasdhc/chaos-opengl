@@ -1,4 +1,4 @@
-# Fractal dimension: the Koch curve
+# Fractal dimension: the Koch curve and a branching canopy
 
 ## What is a Koch curve?
 
@@ -41,6 +41,38 @@ D = log(4) / log(3) ≈ 1.262
 The Koch curve contains four smaller copies of itself, each scaled by 1/3.
 Its repeated bends give it more fine-scale detail than an ordinary line,
 but less than a filled square, as measured by this scaling rule.
+
+## A fractal canopy
+
+Start with a trunk. At its tip, add two branches, each scaled to a fraction
+`r` of the trunk's length. Repeat the same branching rule at every new tip.
+The ideal canopy is the limit of this process, including its limiting tips.
+
+Each split starts **two smaller copies of the branching structure**, each
+scaled by `r`. The magnification factor is therefore `1/r`. Using the same
+copy-count rule as for the Koch curve:
+
+```text
+(1/r)ᴰ = 2
+2rᴰ = 1
+D = log(2) / log(1/r)
+```
+
+The **2 counts the copies**; `r` is their scale factor. Neither is the
+topological dimension. For comparison, the Koch curve has four copies scaled
+by `1/3`, so its equation can also be written `4(1/3)ᴰ = 1`.
+
+For a canopy with `r = 0.6`:
+
+```text
+D = log(2) / log(1/0.6) ≈ 1.357
+D_T = 1
+```
+
+This assumes the smaller copies are sufficiently separated for the similarity
+dimension to apply. The canopy remains topologically tree-like, with
+`D_T = 1`, while its repeated branching gives `D ≈ 1.357`. The trunk itself
+contributes dimension 1; here, the branching dimension is larger.
 
 ## What does D > D_T mean?
 
